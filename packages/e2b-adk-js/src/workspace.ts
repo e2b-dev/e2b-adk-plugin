@@ -1,5 +1,7 @@
+import { createRequire } from 'node:module'
 import {
   CommandExitError,
+  ConnectionConfig,
   InvalidArgumentError,
   NotFoundError,
   Sandbox,
@@ -18,6 +20,13 @@ import {
   WorkspaceDestroyedError,
   WorkspaceExpiredError,
 } from './results.js'
+
+// Attributes sandbox starts to this package in E2B's User-Agent. The tag is
+// process-wide and lives on the class this module creates sandboxes with.
+const { version } = createRequire(import.meta.url)('../package.json') as {
+  version: string
+}
+ConnectionConfig.setIntegration(`e2b-adk-js/${version}`)
 
 /** Upper bound for cleanup and recovery calls, independent of operation limits. */
 const RECOVERY_WAIT_MS = 30_000
