@@ -1,5 +1,11 @@
 # @e2b/adk
 
+## 0.1.3
+
+### Patch Changes
+
+- f7f978e: `@e2b/adk` now identifies itself to E2B as `e2b-adk-js/<version>` in the SDK's User-Agent, so sandbox starts can be attributed to the JS package.
+
 ## 0.1.2
 
 ### Patch Changes
