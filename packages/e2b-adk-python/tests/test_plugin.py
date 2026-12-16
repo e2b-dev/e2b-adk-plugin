@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import inspect
 import logging
+import subprocess
+import sys
 from unittest.mock import AsyncMock, MagicMock
 
 from e2b import ConnectionConfig
@@ -24,6 +26,40 @@ def test_e2b_integration_attribution() -> None:
 
     user_agent_products = config.headers["User-Agent"].split()
     assert f"e2b-adk/{__version__}" in user_agent_products
+
+
+# Imports the package in a fresh interpreter where its metadata is missing, as in
+# a vendored or frozen copy.
+_WITHOUT_METADATA = """
+import importlib.metadata as metadata
+
+real_version = metadata.version
+
+
+def version(name):
+    if name == "e2b-adk":
+        raise metadata.PackageNotFoundError(name)
+    return real_version(name)
+
+
+metadata.version = version
+
+import e2b_adk
+from e2b import ConnectionConfig
+
+print(ConnectionConfig().headers["User-Agent"])
+"""
+
+
+def test_e2b_integration_attribution_without_package_metadata() -> None:
+    run = subprocess.run(
+        [sys.executable, "-c", _WITHOUT_METADATA],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+
+    assert "e2b-adk" in run.stdout.split()
 
 
 def test_no_sandbox_on_init(patched_create: AsyncMock) -> None:
