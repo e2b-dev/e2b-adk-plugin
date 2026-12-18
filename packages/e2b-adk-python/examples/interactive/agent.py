@@ -9,19 +9,11 @@ Every turn you type drives the same E2B sandbox tools (``run_code``,
 ``run_command``, ``write_file``, ...) the other examples use. The sandbox is
 created lazily on the first tool call, so importing this module (which the
 CLI does at startup) touches no network. A live session needs ``E2B_API_KEY``
-plus a model key (e.g. ``GOOGLE_API_KEY``) in the environment.
+plus a model key (e.g. ``GOOGLE_API_KEY``) in the environment, or in a
+``.env`` file, which ``adk run`` loads itself.
 """
 
 from __future__ import annotations
-
-try:
-    # Optional convenience: load a local .env if python-dotenv is installed
-    # (it ships in the `examples` extra). Absence must not break import.
-    from dotenv import load_dotenv
-
-    load_dotenv()
-except ImportError:
-    pass
 
 from google.adk.agents import Agent
 from google.adk.apps import App
@@ -43,4 +35,4 @@ root_agent = Agent(
     instruction=INSTRUCTION,
     tools=_plugin.get_tools(),
 )
-app = App(name="interactive_app", root_agent=root_agent, plugins=[_plugin])
+app = App(name="interactive", root_agent=root_agent, plugins=[_plugin])
