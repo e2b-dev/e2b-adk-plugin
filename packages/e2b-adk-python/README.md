@@ -118,11 +118,14 @@ E2BPlugin(
   guessing.
 - [`examples/code_generator.py`](examples/code_generator.py) — a code generator
   that executes every snippet before returning it.
+- [`examples/interactive/`](examples/interactive/agent.py): an interactive
+  chat in your terminal through `adk run`, with the same sandbox tools.
 
 Run one with the credentials above:
 
 ```bash
 uv run --extra examples python examples/data_analysis.py
+uv run --extra examples adk run examples/interactive
 ```
 
 ## v1 notes
