@@ -16,6 +16,8 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+# Local sessions from `adk run`.
+.adk/
 
 # Build output: regenerate, don't commit.
 dist/
